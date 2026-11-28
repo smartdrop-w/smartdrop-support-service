@@ -48,18 +48,6 @@ public class AlertController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(created));
     }
 
-    @Operation(summary = "Obtener alerta por ID", description = "Recupera los datos de una alerta específica.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Alerta encontrada", content = @Content(schema = @Schema(implementation = AlertResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Alerta no encontrada")
-    })
-    @GetMapping("/{alertId}")
-    public ResponseEntity<AlertResponse> getById(@PathVariable Integer alertId) {
-        return alertService.getById(alertId)
-                .map(alert -> ResponseEntity.ok(toResponse(alert)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @Operation(summary = "Listar alertas por usuario", description = "Retorna el historial de alertas emitidas para un usuario.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Colección de alertas obtenida")

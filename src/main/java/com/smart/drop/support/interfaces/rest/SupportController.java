@@ -43,18 +43,6 @@ public class SupportController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toTicketResponse(created));
     }
 
-    @Operation(summary = "Obtener ticket por ID", description = "Recupera la información y estado de un ticket por su identificador numérico.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Ticket encontrado", content = @Content(schema = @Schema(implementation = SupportTicketResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Ticket no encontrado")
-    })
-    @GetMapping("/tickets/{ticketId}")
-    public ResponseEntity<SupportTicketResponse> getTicketById(@PathVariable Integer ticketId) {
-        return supportService.getSupportTicketById(ticketId)
-                .map(ticket -> ResponseEntity.ok(toTicketResponse(ticket)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
     @Operation(summary = "Listar tickets por usuario", description = "Retorna todos los tickets de soporte generados por un cliente.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista de tickets recuperada exitosamente")
@@ -112,28 +100,6 @@ public class SupportController {
                 request.status()
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(toIncidentResponse(created));
-    }
-
-    @Operation(summary = "Obtener incidente por ID", description = "Recupera la ficha de un incidente por su identificador único.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Incidente encontrado", content = @Content(schema = @Schema(implementation = IncidentReportResponse.class))),
-            @ApiResponse(responseCode = "404", description = "Incidente no encontrado")
-    })
-    @GetMapping("/incidents/{incidentId}")
-    public ResponseEntity<IncidentReportResponse> getIncidentById(@PathVariable Integer incidentId) {
-        return supportService.getIncidentReportById(incidentId)
-                .map(incident -> ResponseEntity.ok(toIncidentResponse(incident)))
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
-    @Operation(summary = "Listar incidentes por administrador", description = "Retorna los incidentes registrados o atendidos por un administrador específico.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Colección de incidentes obtenida")
-    })
-    @GetMapping("/incidents/admin/{adminId}")
-    public ResponseEntity<List<IncidentReportResponse>> getIncidentsByAdminId(@PathVariable Integer adminId) {
-        List<IncidentReportResponse> data = supportService.getIncidentReportsByAdminId(adminId).stream().map(this::toIncidentResponse).toList();
-        return ResponseEntity.ok(data);
     }
 
     @Operation(summary = "Listar todos los incidentes técnicos", description = "Retorna el historial completo de incidentes registrados en el sistema.")
